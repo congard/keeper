@@ -13,7 +13,7 @@ type Plugin interface {
 type Loader interface {
 	Name() string
 	ConfigSchema() any
-	Execute(config any) (Plugin, error)
+	Execute(config any, parent Plugin) (Plugin, error)
 }
 
 func CastConfig[C any](config any) (C, error) {

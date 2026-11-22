@@ -28,7 +28,7 @@ func (*PluginLoader) ConfigSchema() any {
 	return &Config{}
 }
 
-func (*PluginLoader) Execute(config any) (plugin.Plugin, error) {
+func (*PluginLoader) Execute(config any, _ plugin.Plugin) (plugin.Plugin, error) {
 	wgConfig, err := plugin.CastConfig[Config](config)
 	if err != nil {
 		return nil, err
