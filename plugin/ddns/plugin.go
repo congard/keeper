@@ -29,7 +29,7 @@ func (*PluginLoader) ConfigSchema() any {
 	return &Config{Interval: defaultInterval}
 }
 
-func (*PluginLoader) Execute(config any, _ plugin.Plugin) (plugin.Plugin, error) {
+func (*PluginLoader) Load(config any, _ plugin.Plugin) (plugin.Plugin, error) {
 	ddnsConfig, err := plugin.CastConfig[Config](config)
 	if err != nil {
 		return nil, err

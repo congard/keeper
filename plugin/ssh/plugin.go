@@ -22,7 +22,7 @@ func (*WatcherPluginLoader) ConfigSchema() any {
 	return &WatcherConfig{}
 }
 
-func (*WatcherPluginLoader) Execute(config any, _ plugin.Plugin) (plugin.Plugin, error) {
+func (*WatcherPluginLoader) Load(config any, _ plugin.Plugin) (plugin.Plugin, error) {
 	if _, err := plugin.CastConfig[WatcherConfig](config); err != nil {
 		return nil, err
 	}
