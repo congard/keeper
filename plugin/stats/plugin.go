@@ -51,5 +51,5 @@ func (*Plugin) Close() error {
 }
 
 func init() {
-	logger.LogIfErrorTyped[PluginLoader](plugin.Register(&PluginLoader{}))
+	logger.LogIfErrorTyped[PluginLoader](plugin.GlobalRegistry.Register(&PluginLoader{}))
 }

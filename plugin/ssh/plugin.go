@@ -39,5 +39,5 @@ func (*WatcherPlugin) Close() error {
 }
 
 func init() {
-	logger.LogIfErrorTyped[WatcherPluginLoader](plugin.Register(&WatcherPluginLoader{}))
+	logger.LogIfErrorTyped[WatcherPluginLoader](plugin.GlobalRegistry.Register(&WatcherPluginLoader{}))
 }

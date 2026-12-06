@@ -77,5 +77,5 @@ func (*PluginLoader) Execute(config any, _ plugin.Plugin) (plugin.Plugin, error)
 }
 
 func init() {
-	logger.LogIfErrorTyped[PluginLoader](plugin.Register(&PluginLoader{}))
+	logger.LogIfErrorTyped[PluginLoader](plugin.GlobalRegistry.Register(&PluginLoader{}))
 }
